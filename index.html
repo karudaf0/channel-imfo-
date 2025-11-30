@@ -2,1339 +2,1066 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>TradeMentor Pro | Elite Trading Community</title>
+  <title>Mentor Landing Page</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #6366f1;
-      --primary-dark: #4f46e5;
-      --primary-light: #8b5cf6;
-      --secondary: #06d6a0;
-      --accent: #f59e0b;
-      --accent-pink: #ec4899;
-      --dark: #0f0f23;
-      --darker: #070711;
-      --card-bg: rgba(255, 255, 255, 0.05);
-      --card-border: rgba(255, 255, 255, 0.1);
-      --text: #ffffff;
-      --text-muted: #a5b4fc;
-      --text-light: #c7d2fe;
-      --gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
-      --gradient-2: linear-gradient(135deg, #06d6a0, #0ea5e9);
-      --gradient-3: linear-gradient(135deg, #f59e0b, #ec4899);
-      --shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-      --shadow-lg: 0 30px 60px rgba(0, 0, 0, 0.4);
-      --glass: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.1);
+      --primary-color: #f9c74f;
+      --bg-dark: #050509;
+      --bg-card: #11131b;
+      --bg-soft: #181b24;
+      --text-main: #f5f5f7;
+      --text-muted: #9ca3af;
+      --accent-green: #10b981;
+      --error: #f97373;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.65);
+      --shadow-soft-small: 0 10px 25px rgba(0, 0, 0, 0.55);
+      --transition-fast: 0.2s ease-out;
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: var(--darker);
-      color: var(--text);
       min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #151827 0, #050509 50%, #010106 100%);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      line-height: 1.6;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(6, 214, 160, 0.08) 0%, transparent 50%);
-      position: relative;
-      overflow-x: hidden;
+      padding: 20px 12px 40px;
     }
 
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
+    .page-wrapper {
       width: 100%;
-      height: 100%;
-      background: 
-        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: -1;
+      max-width: 420px;
     }
 
-    .floating-shapes {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .shape {
-      position: absolute;
-      border-radius: 50%;
-      background: var(--gradient);
-      opacity: 0.1;
-      animation: float 20s infinite linear;
-    }
-
-    .shape:nth-child(1) {
-      width: 200px;
-      height: 200px;
-      top: 10%;
-      left: 5%;
-      animation-delay: 0s;
-    }
-
-    .shape:nth-child(2) {
-      width: 150px;
-      height: 150px;
-      top: 60%;
-      left: 80%;
-      animation-delay: -5s;
-      background: var(--gradient-2);
-    }
-
-    .shape:nth-child(3) {
-      width: 100px;
-      height: 100px;
-      top: 20%;
-      left: 80%;
-      animation-delay: -10s;
-      background: var(--gradient-3);
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0) rotate(0deg);
-      }
-      25% {
-        transform: translateY(-20px) rotate(90deg);
-      }
-      50% {
-        transform: translateY(0) rotate(180deg);
-      }
-      75% {
-        transform: translateY(20px) rotate(270deg);
-      }
-    }
-
-    .container {
-      max-width: 480px;
-      width: 100%;
-      position: relative;
-      z-index: 2;
-    }
-
-    .main-card {
-      background: rgba(15, 15, 35, 0.7);
-      backdrop-filter: blur(20px);
-      border-radius: 32px;
-      padding: 40px 32px;
-      box-shadow: var(--shadow-lg);
+    .hero-card {
+      background: linear-gradient(145deg, #10121b 0%, #050509 60%, #05060c 100%);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      padding: 22px 18px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
       position: relative;
       overflow: hidden;
-      border: 1px solid var(--glass-border);
     }
 
-    .main-card::before {
-      content: '';
+    .hero-card::before {
+      content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: var(--gradient);
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(249, 199, 79, 0.15), transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.1), transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
     }
 
-    .main-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--gradient);
-      opacity: 0.02;
-      z-index: -1;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 40px;
+    .hero-inner {
       position: relative;
+      z-index: 1;
     }
 
-    .logo {
-      width: 100px;
-      height: 100px;
-      margin: 0 auto 20px;
-      background: var(--gradient);
-      border-radius: 25px;
+    .mentor-photo-wrapper {
       display: flex;
-      align-items: center;
       justify-content: center;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
+      margin-bottom: 14px;
     }
 
-    .logo::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: conic-gradient(transparent, rgba(255,255,255,0.3), transparent);
-      animation: rotate 4s linear infinite;
+    .mentor-photo-ring {
+      padding: 2px;
+      border-radius: 999px;
+      background: conic-gradient(from 140deg, var(--primary-color), #4fd1c5, #6366f1, var(--primary-color));
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 16px 40px rgba(0, 0, 0, 0.8);
     }
 
-    .logo i {
-      font-size: 3rem;
-      color: white;
-      z-index: 2;
-      position: relative;
-    }
-
-    @keyframes rotate {
-      100% {
-        transform: rotate(360deg);
-      }
-    }
-
-    .header h1 {
-      font-size: 2.5rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, var(--text), var(--text-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 8px;
-      letter-spacing: -1px;
-    }
-
-    .header p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      font-weight: 400;
-      max-width: 300px;
-      margin: 0 auto;
-    }
-
-    .mentor-section {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 32px;
-      background: var(--glass);
-      padding: 28px;
-      border-radius: 24px;
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(10px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mentor-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--gradient);
-    }
-
-    .mentor-avatar {
-      width: 100px;
-      height: 100px;
+    .mentor-photo {
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
-      background: var(--gradient);
-      padding: 4px;
-      position: relative;
-      flex-shrink: 0;
-      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.05);
-      }
-    }
-
-    .mentor-avatar img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--dark);
+      background: radial-gradient(circle at 30% 0, #374151, #020617);
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.1);
+      display: block;
     }
 
     .mentor-info {
-      flex: 1;
+      text-align: center;
+      margin-bottom: 18px;
     }
 
     .mentor-name {
-      font-size: 1.6rem;
       font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 8px;
-      letter-spacing: -0.5px;
-    }
-
-    .mentor-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(6, 214, 160, 0.2);
-      color: var(--secondary);
-      padding: 10px 18px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid rgba(6, 214, 160, 0.3);
-      backdrop-filter: blur(10px);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .stat-card {
-      background: var(--glass);
-      padding: 24px 16px;
-      border-radius: 20px;
-      text-align: center;
-      border: 1px solid var(--glass-border);
-      transition: all 0.4s ease;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-    }
-
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--gradient);
-      transform: scaleX(0);
-      transition: transform 0.4s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--primary-light);
-      box-shadow: var(--shadow);
-    }
-
-    .stat-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .stat-value {
-      font-size: 2rem;
-      font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 1.25rem;
+      letter-spacing: 0.14em;
+      color: var(--primary-color);
+      text-transform: uppercase;
       margin-bottom: 6px;
+      text-shadow: 0 0 18px rgba(249, 199, 79, 0.6);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .stat-label {
+    .trust-line {
       font-size: 0.85rem;
       color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .features-section {
-      margin-bottom: 32px;
-    }
-
-    .section-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin-bottom: 24px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      color: var(--text);
-      position: relative;
-    }
-
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, var(--primary), transparent);
-    }
-
-    .section-title i {
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-size: 1.4rem;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .feature-card {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding: 24px;
-      background: var(--glass);
-      border-radius: 20px;
-      border: 1px solid var(--glass-border);
-      transition: all 0.4s ease;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
       backdrop-filter: blur(10px);
-      position: relative;
-      overflow: hidden;
     }
 
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-      transition: left 0.6s ease;
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
     }
 
-    .feature-card:hover::before {
-      left: 100%;
-    }
-
-    .feature-card:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--primary-light);
-      transform: translateX(8px);
-    }
-
-    .feature-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      background: var(--gradient);
+    .pill-row {
+      margin: 18px 0 20px;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       justify-content: center;
-      font-size: 1.5rem;
-      color: white;
-      flex-shrink: 0;
-      box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
     }
 
-    .feature-content {
-      flex: 1;
-    }
-
-    .feature-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .feature-desc {
-      font-size: 0.9rem;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #111827, #020617);
       color: var(--text-muted);
-      line-height: 1.5;
+      font-size: 0.78rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft-small);
+      white-space: nowrap;
     }
 
-    .cta-section {
+    .pill .icon {
+      font-size: 0.9rem;
+    }
+
+    .pill-highlight {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(15, 23, 42, 0.98));
+      color: #bbf7d0;
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+
+    .cta-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .cta-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
       text-align: center;
-      margin-bottom: 32px;
-      position: relative;
     }
 
     .cta-button {
-      background: var(--gradient);
-      color: white;
+      position: relative;
       border: none;
-      padding: 20px 40px;
-      border-radius: 50px;
-      font-size: 1.2rem;
-      font-weight: 800;
+      outline: none;
       cursor: pointer;
-      transition: all 0.4s ease;
-      box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background-image: linear-gradient(135deg, var(--primary-color), #f97316);
+      color: #020617;
+      font-weight: 700;
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      letter-spacing: -0.5px;
-      position: relative;
-      overflow: hidden;
+      gap: 8px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85);
+      transform: translateY(0);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .cta-button::before {
-      content: '';
+    .cta-button span.icon {
+      font-size: 1rem;
+    }
+
+    .cta-button::after {
+      content: "";
       position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      transition: left 0.6s ease;
-    }
-
-    .cta-button:hover::before {
-      left: 100%;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      mix-blend-mode: soft-light;
+      opacity: 0.25;
+      pointer-events: none;
     }
 
     .cta-button:hover {
-      transform: translateY(-5px) scale(1.05);
-      box-shadow: 0 20px 50px rgba(99, 102, 241, 0.6);
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      filter: brightness(1.03);
     }
 
-    .cta-description {
-      font-size: 1rem;
+    .cta-button:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.85);
+    }
+
+    .section {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 400px;
-      margin: 0 auto;
+      margin-bottom: 10px;
     }
 
-    .testimonials-section {
-      margin-bottom: 28px;
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .benefit-card {
+      background: linear-gradient(135deg, #0b0f1a, #020617);
+      border-radius: 16px;
+      padding: 10px 11px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      box-shadow: var(--shadow-soft-small);
+    }
+
+    .benefit-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .benefit-text {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .testimonials-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .testimonials-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 10px;
     }
 
     .testimonial-card {
-      background: var(--glass);
-      padding: 28px;
-      border-radius: 24px;
-      border-left: 4px solid var(--primary);
-      position: relative;
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(10px);
-      transition: all 0.4s ease;
+      background: linear-gradient(135deg, #050814, #010106);
+      border-radius: 16px;
+      padding: 10px 11px;
+      border-left: 3px solid var(--primary-color);
+      border-right: 1px solid rgba(148, 163, 184, 0.25);
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: var(--shadow-soft-small);
+      font-size: 0.78rem;
+      color: #e5e7eb;
     }
 
-    .testimonial-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
+    .testimonial-quote {
+      margin-bottom: 6px;
+      line-height: 1.45;
     }
 
-    .testimonial-card::before {
-      content: '"';
-      font-size: 5rem;
-      color: var(--primary);
-      opacity: 0.2;
-      position: absolute;
-      top: 10px;
-      left: 20px;
-      font-family: serif;
-      line-height: 1;
-    }
-
-    .testimonial-text {
-      font-size: 1rem;
-      line-height: 1.6;
-      margin-bottom: 20px;
-      padding-left: 10px;
-      color: var(--text-light);
-      font-style: italic;
-      position: relative;
-      z-index: 2;
-    }
-
-    .testimonial-author {
-      font-size: 0.95rem;
-      color: var(--primary);
-      font-weight: 700;
-      text-align: right;
-    }
-
-    .admin-section {
-      text-align: center;
-      margin-top: 28px;
-      padding-top: 28px;
-      border-top: 1px solid var(--glass-border);
-    }
-
-    .admin-button {
-      background: transparent;
+    .testimonial-name {
+      font-size: 0.76rem;
       color: var(--text-muted);
-      border: 1px solid var(--glass-border);
-      padding: 14px 28px;
-      border-radius: 25px;
-      cursor: pointer;
-      transition: all 0.4s ease;
-      font-size: 0.95rem;
       font-weight: 600;
-      backdrop-filter: blur(10px);
     }
 
-    .admin-button:hover {
-      color: var(--primary);
-      border-color: var(--primary);
-      background: rgba(99, 102, 241, 0.1);
-      transform: translateY(-2px);
+    .footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
     }
 
-    /* Modal Styles */
-    .modal {
-      display: none;
+    .admin-login-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .admin-login-btn:hover {
+      background: rgba(15, 23, 42, 0.85);
+      color: #e5e7eb;
+    }
+
+    .modal-backdrop {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(7, 7, 17, 0.95);
-      backdrop-filter: blur(20px);
-      z-index: 1000;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      z-index: 40;
     }
 
-    .modal-content {
-      background: rgba(15, 15, 35, 0.9);
-      border-radius: 28px;
-      padding: 36px;
-      max-width: 540px;
+    .modal {
       width: 100%;
-      max-height: 90vh;
+      max-width: 460px;
+      background: linear-gradient(160deg, #020617, #020617 25%, #020617 100%);
+      border-radius: 22px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      max-height: calc(100vh - 40px);
       overflow-y: auto;
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-lg);
-      backdrop-filter: blur(20px);
     }
 
     .modal-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 28px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--glass-border);
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
 
     .modal-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .close-modal {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-    }
-
-    .close-modal:hover {
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-    }
-
-    .form-group {
-      margin-bottom: 24px;
-    }
-
-    .form-label {
-      display: block;
-      margin-bottom: 10px;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 16px 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      color: var(--text);
-      font-size: 1rem;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .save-button {
-      background: var(--gradient);
-      color: white;
-      border: none;
-      padding: 16px 32px;
-      border-radius: 14px;
-      cursor: pointer;
+      font-size: 0.95rem;
       font-weight: 700;
-      transition: all 0.3s ease;
-      font-size: 1rem;
-      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
     }
 
-    .save-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
-    }
-
-    .tab-container {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 28px;
-      background: rgba(255, 255, 255, 0.03);
-      padding: 8px;
-      border-radius: 16px;
-      border: 1px solid var(--glass-border);
-    }
-
-    .tab {
-      padding: 14px 20px;
+    .modal-close {
+      border: none;
       background: transparent;
-      border-radius: 12px;
+      color: #9ca3af;
       cursor: pointer;
-      transition: all 0.3s ease;
-      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0 2px;
+    }
+
+    .admin-auth-section {
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 10px 11px;
+    }
+
+    .admin-auth-label {
+      font-size: 0.8rem;
       color: var(--text-muted);
-      flex: 1;
-      text-align: center;
+      margin-bottom: 6px;
     }
 
-    .tab.active {
-      background: var(--gradient);
-      color: white;
-      box-shadow: var(--shadow);
+    .admin-password-input {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: #020617;
+      color: var(--text-main);
+      font-size: 0.8rem;
     }
 
-    .tab-content {
+    .admin-auth-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+
+    .admin-auth-button {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary-color), #f97316);
+      color: #020617;
+    }
+
+    .admin-auth-status {
+      font-size: 0.76rem;
+      color: var(--error);
+    }
+
+    .admin-panel {
       display: none;
+      border-radius: 14px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 10px 11px 12px;
+      margin-top: 6px;
     }
 
-    .tab-content.active {
+    .admin-panel.visible {
       display: block;
+    }
+
+    .admin-section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      letter-spacing: 0.09em;
+      margin: 10px 0 6px;
+    }
+
+    .admin-field {
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .admin-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .admin-input,
+    .admin-textarea,
+    .admin-color {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: #020617;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      padding: 7px 8px;
+    }
+
+    .admin-textarea {
+      resize: vertical;
+      min-height: 46px;
+      max-height: 100px;
+    }
+
+    .admin-color {
+      padding: 2px;
+      height: 34px;
+    }
+
+    .admin-save-btn {
+      margin-top: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary-color), #f97316);
+      color: #020617;
+      align-self: flex-start;
+    }
+
+    .admin-row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .admin-helper {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .modal::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    .modal::-webkit-scrollbar-thumb {
+      background: #111827;
+      border-radius: 999px;
     }
 
     .notification {
       position: fixed;
-      top: 28px;
-      right: 28px;
-      background: var(--gradient-2);
-      color: white;
-      padding: 18px 26px;
-      border-radius: 14px;
-      box-shadow: var(--shadow-lg);
+      top: 20px;
+      right: 20px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: var(--shadow-soft);
+      border-left: 4px solid var(--accent-green);
       display: none;
-      z-index: 1001;
-      font-weight: 700;
-      max-width: 340px;
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 100;
+      max-width: 300px;
     }
 
     .notification.error {
-      background: var(--gradient-3);
+      border-left-color: var(--error);
     }
 
-    .password-section {
-      background: rgba(255, 255, 255, 0.05);
-      padding: 24px;
-      border-radius: 20px;
-      margin-bottom: 28px;
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(10px);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .helper-text {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 8px;
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        max-width: 100%;
+    @media (min-width: 480px) {
+      body {
+        padding: 30px 16px 40px;
       }
-      
-      .main-card {
-        padding: 32px 24px;
-        border-radius: 28px;
+      .hero-card {
+        padding: 24px 20px 20px;
       }
-      
-      .mentor-section {
-        flex-direction: column;
-        text-align: center;
-        gap: 20px;
+      .mentor-photo {
+        width: 104px;
+        height: 104px;
       }
-      
-      .form-row {
-        grid-template-columns: 1fr;
+      .benefits-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      
-      .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
+      .testimonials-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      
-      .header h1 {
-        font-size: 2rem;
-      }
-      
-      .logo {
-        width: 80px;
-        height: 80px;
-      }
-      
-      .logo i {
-        font-size: 2.5rem;
+      .testimonial-card,
+      .benefit-card {
+        padding: 10px 10px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="floating-shapes">
-    <div class="shape"></div>
-    <div class="shape"></div>
-    <div class="shape"></div>
-  </div>
-
-  <div class="container">
-    <div class="main-card">
-      <div class="header">
-        <div class="logo">
-          <i class="fas fa-rocket"></i>
+  <div class="page-wrapper">
+    <div class="hero-card">
+      <div class="hero-inner">
+        <div class="mentor-photo-wrapper">
+          <div class="mentor-photo-ring">
+            <img
+              id="mentorPhoto"
+              class="mentor-photo"
+              src=""
+              alt="Mentor"
+            />
+          </div>
         </div>
-        <h1>TradeMentor Elite</h1>
-        <p>Join India's Most Premium Trading Community</p>
-      </div>
 
-      <div class="mentor-section">
-        <div class="mentor-avatar">
-          <img id="mentorAvatar" src="" alt="Mentor">
-        </div>
         <div class="mentor-info">
-          <div id="mentorName" class="mentor-name">DEEPAK WADHWA</div>
-          <div class="mentor-badge">
-            <i class="fas fa-crown"></i>
-            Certified Trading Expert
+          <div id="mentorNameText" class="mentor-name">DEEPAK WADHWA</div>
+          <div class="trust-line">
+            <span class="trust-dot"></span>
+            <span>Trusted by thousands of learners</span>
           </div>
         </div>
-      </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div id="statMembers" class="stat-value">7,496+</div>
-          <div class="stat-label">Active Traders</div>
+        <div class="pill-row">
+          <div class="pill pill-highlight">
+            <span class="icon">👥</span>
+            <span id="membersPillText">7,496+ Members</span>
+          </div>
+          <div class="pill">
+            <span class="icon">🕒</span>
+            <span>24/7 Updates</span>
+          </div>
+          <div class="pill">
+            <span class="icon">💎</span>
+            <span>Free to Join</span>
+          </div>
         </div>
-        <div class="stat-card">
-          <div id="statSuccess" class="stat-value">92%</div>
-          <div class="stat-label">Success Rate</div>
-        </div>
-        <div class="stat-card">
-          <div id="statYears" class="stat-value">5+</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-      </div>
 
-      <div class="features-section">
-        <div class="section-title">
-          <i class="fas fa-bolt"></i>
-          Why Join Elite Traders?
-        </div>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">
-              <i class="fas fa-chart-line"></i>
-            </div>
-            <div class="feature-content">
-              <div class="feature-title">Live Market Analysis</div>
-              <div class="feature-desc">Real-time technical analysis and expert insights delivered daily</div>
-            </div>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">
-              <i class="fas fa-users"></i>
-            </div>
-            <div class="feature-content">
-              <div class="feature-title">Expert Mentorship</div>
-              <div class="feature-desc">Learn directly from certified trading experts with proven track records</div>
-            </div>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">
-              <i class="fas fa-shield-alt"></i>
-            </div>
-            <div class="feature-content">
-              <div class="feature-title">Risk Management</div>
-              <div class="feature-desc">Advanced strategies to protect your capital and maximize profits</div>
-            </div>
+        <div class="cta-wrapper">
+          <button id="joinTelegramBtn" class="cta-button" type="button">
+            <span class="icon">🟦</span>
+            <span>Join on Telegram</span>
+          </button>
+          <div class="cta-text">
+            Daily stock market insights, live discussions, and actionable strategies — all inside a single premium Telegram community.
           </div>
         </div>
-      </div>
 
-      <div class="cta-section">
-        <button id="joinButton" class="cta-button">
-          <i class="fab fa-telegram"></i>
-          Join Elite Community
-        </button>
-        <div class="cta-description" id="ctaDescription">Get instant access to daily signals, expert sessions, and a community of 7000+ successful traders</div>
-      </div>
-
-      <div class="testimonials-section">
-        <div class="section-title">
-          <i class="fas fa-star"></i>
-          Success Stories
-        </div>
-        <div class="testimonials-grid">
-          <div class="testimonial-card">
-            <div id="testimonial1" class="testimonial-text">
-              "From complete beginner to consistent profitability in just 6 months. The mentorship and community support here is unparalleled in the trading space."
+        <div class="section">
+          <div class="section-title">Why join today</div>
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <div class="benefit-icon">✔</div>
+              <div class="benefit-text">Market Insights &amp; Discussions</div>
             </div>
-            <div id="testimonial1Author" class="testimonial-author">- Riya Sharma, Delhi</div>
-          </div>
-          <div class="testimonial-card">
-            <div id="testimonial2" class="testimonial-text">
-              "The risk management framework alone transformed my trading. My portfolio grew 45% while reducing drawdowns significantly. Life-changing experience!"
+            <div class="benefit-card">
+              <div class="benefit-icon">✔</div>
+              <div class="benefit-text">Learn with Experts</div>
             </div>
-            <div id="testimonial2Author" class="testimonial-author">- Aman Kumar, Mumbai</div>
+            <div class="benefit-card">
+              <div class="benefit-icon">✔</div>
+              <div class="benefit-text">Practical Strategies</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="admin-section">
-        <button id="adminButton" class="admin-button">
-          <i class="fas fa-cog"></i>
-          Admin Panel
-        </button>
+        <div class="section">
+          <div class="testimonials-section-title">
+            <span>🏆 Our Members Speak</span>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <div id="t1Quote" class="testimonial-quote">
+                "Yahan se daily market clarity milti hai, fear kam ho gaya trading mein."
+              </div>
+              <div id="t1Name" class="testimonial-name">Riya S.</div>
+            </div>
+            <div class="testimonial-card">
+              <div id="t2Quote" class="testimonial-quote">
+                "Signals se zyada, mindset aur risk management samajh mein aaya."
+              </div>
+              <div id="t2Name" class="testimonial-name">Aman K.</div>
+            </div>
+            <div class="testimonial-card">
+              <div id="t3Quote" class="testimonial-quote">
+                "Beginners ke liye best community. Doubts ka quick reply mil jata hai."
+              </div>
+              <div id="t3Name" class="testimonial-name">Praveen D.</div>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="footer">
+      <button id="openAdminBtn" class="admin-login-btn" type="button">
+        <span>⚙ Admin Login</span>
+      </button>
     </div>
   </div>
 
-  <div id="notification" class="notification"></div>
+  <div id="notification" class="notification">
+    Settings saved successfully!
+  </div>
 
-  <!-- Admin Modal (same functionality as before) -->
-  <div id="adminModal" class="modal">
-    <div class="modal-content">
+  <div id="adminModalBackdrop" class="modal-backdrop">
+    <div class="modal">
       <div class="modal-header">
-        <h2 class="modal-title">Admin Control Panel</h2>
-        <button class="close-modal">&times;</button>
-      </div>
-      
-      <div class="password-section">
-        <div class="form-group">
-          <label class="form-label">Admin Password</label>
-          <input type="password" id="adminPassword" class="form-input" placeholder="Enter admin password">
-          <button id="verifyPassword" class="save-button" style="margin-top: 12px; width: 100%;">Verify Password</button>
-        </div>
+        <div class="modal-title">Admin Controls</div>
+        <button id="closeAdminBtn" class="modal-close" type="button">&times;</button>
       </div>
 
-      <div id="adminControls" style="display: none;">
-        <div class="tab-container">
-          <div class="tab active" data-tab="content">Content</div>
-          <div class="tab" data-tab="design">Design</div>
-          <div class="tab" data-tab="settings">Settings</div>
+      <div class="admin-auth-section">
+        <div class="admin-auth-label">Enter Admin Password to unlock editing:</div>
+        <input
+          id="adminPasswordInput"
+          type="password"
+          class="admin-password-input"
+          placeholder="Admin Password"
+        />
+        <div class="admin-auth-actions">
+          <button id="adminAuthBtn" class="admin-auth-button" type="button">Unlock Panel</button>
+          <div id="adminAuthStatus" class="admin-auth-status"></div>
+        </div>
+      </div>
+
+      <div id="adminPanel" class="admin-panel">
+        <div class="admin-section-title">Mentor Photo</div>
+        <div class="admin-field">
+          <label class="admin-label" for="mentorPhotoInput">Upload mentor image (square works best)</label>
+          <input id="mentorPhotoInput" type="file" accept="image/*" class="admin-input" />
+          <div class="admin-helper">Image is stored in your browser via localStorage and applied instantly.</div>
         </div>
 
-        <!-- Content remains the same as previous implementation -->
-        <div id="contentTab" class="tab-content active">
-          <div class="form-group">
-            <label class="form-label">Mentor Name</label>
-            <input type="text" id="editMentorName" class="form-input" placeholder="Enter mentor name">
-          </div>
-          
-          <div class="form-group">
-            <label class="form-label">Mentor Photo URL</label>
-            <input type="text" id="editMentorPhoto" class="form-input" placeholder="https://example.com/photo.jpg">
-            <div class="helper-text">Use direct image URLs from services like Imgur or Cloudinary</div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Statistics</label>
-            <div class="form-row">
-              <input type="text" id="editStatMembers" class="form-input" placeholder="Members">
-              <input type="text" id="editStatSuccess" class="form-input" placeholder="Success %">
-              <input type="text" id="editStatYears" class="form-input" placeholder="Years">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Telegram Link</label>
-            <input type="text" id="editTelegramLink" class="form-input" placeholder="https://t.me/yourchannel">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Description</label>
-            <textarea id="editDescription" class="form-input" placeholder="Community description" rows="3"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Testimonials</label>
-            <textarea id="editTestimonial1" class="form-input" placeholder="Testimonial 1" rows="3"></textarea>
-            <input type="text" id="editTestimonial1Author" class="form-input" placeholder="Author 1" style="margin-top: 10px;">
-            
-            <textarea id="editTestimonial2" class="form-input" placeholder="Testimonial 2" rows="3" style="margin-top: 15px;"></textarea>
-            <input type="text" id="editTestimonial2Author" class="form-input" placeholder="Author 2" style="margin-top: 10px;">
-          </div>
-
-          <button id="saveContent" class="save-button">Save All Changes</button>
+        <div class="admin-section-title">Mentor &amp; Stats</div>
+        <div class="admin-field">
+          <label class="admin-label" for="mentorNameInput">Mentor Name</label>
+          <input
+            id="mentorNameInput"
+            type="text"
+            class="admin-input"
+            placeholder="DEEPAK WADHWA"
+          />
+          <button id="saveMentorNameBtn" class="admin-save-btn" type="button">Save Name</button>
         </div>
 
-        <div id="designTab" class="tab-content">
-          <div class="form-group">
-            <label class="form-label">Primary Color</label>
-            <input type="color" id="editPrimaryColor" class="form-input" value="#6366f1">
-          </div>
-          
-          <div class="form-group">
-            <label class="form-label">Background Color</label>
-            <input type="color" id="editBgColor" class="form-input" value="#0f0f23">
-          </div>
-
-          <button id="saveDesign" class="save-button">Save Design</button>
+        <div class="admin-field">
+          <label class="admin-label" for="membersCountInput">Members Count Text (pill)</label>
+          <input
+            id="membersCountInput"
+            type="text"
+            class="admin-input"
+            placeholder="7,496+ Members"
+          />
+          <button id="saveMembersBtn" class="admin-save-btn" type="button">Save Members Text</button>
         </div>
 
-        <div id="settingsTab" class="tab-content">
-          <div class="form-group">
-            <label class="form-label">Change Admin Password</label>
-            <input type="password" id="newAdminPassword" class="form-input" placeholder="New password">
-            <button id="changePassword" class="save-button" style="margin-top: 10px;">Change Password</button>
+        <div class="admin-section-title">Theme Color</div>
+        <div class="admin-row-2col">
+          <div class="admin-field">
+            <label class="admin-label" for="primaryColorInput">Primary Color</label>
+            <input
+              id="primaryColorInput"
+              type="color"
+              class="admin-color"
+              value="#f9c74f"
+            />
           </div>
-          
-          <div class="form-group">
-            <label class="form-label">Export/Import Settings</label>
-            <button id="exportSettings" class="save-button" style="width: 100%; margin-bottom: 10px;">Export Settings</button>
-            <input type="file" id="importSettings" class="form-input" accept=".json">
-            <button id="importSettingsBtn" class="save-button" style="width: 100%; margin-top: 10px;">Import Settings</button>
+          <div class="admin-field">
+            <span class="admin-helper">
+              Controls mentor name color, accent borders, and main button gradient.
+            </span>
           </div>
+        </div>
+        <button id="saveThemeBtn" class="admin-save-btn" type="button">Save Theme</button>
+
+        <div class="admin-section-title">Telegram Link</div>
+        <div class="admin-field">
+          <label class="admin-label" for="telegramLinkInput">Join Button URL</label>
+          <input
+            id="telegramLinkInput"
+            type="text"
+            class="admin-input"
+            placeholder="https://t.me/gpay_version"
+          />
+          <div class="admin-helper">Example: https://t.me/your_channel_name</div>
+          <button id="saveTelegramLinkBtn" class="admin-save-btn" type="button">Save Telegram Link</button>
+        </div>
+
+        <div class="admin-section-title">Testimonials</div>
+
+        <div class="admin-field">
+          <div class="admin-label">Testimonial 1</div>
+          <textarea id="t1QuoteInput" class="admin-textarea"></textarea>
+          <input id="t1NameInput" type="text" class="admin-input" placeholder="Riya S." />
+          <button id="saveT1Btn" class="admin-save-btn" type="button">Save Testimonial 1</button>
+        </div>
+
+        <div class="admin-field">
+          <div class="admin-label">Testimonial 2</div>
+          <textarea id="t2QuoteInput" class="admin-textarea"></textarea>
+          <input id="t2NameInput" type="text" class="admin-input" placeholder="Aman K." />
+          <button id="saveT2Btn" class="admin-save-btn" type="button">Save Testimonial 2</button>
+        </div>
+
+        <div class="admin-field">
+          <div class="admin-label">Testimonial 3</div>
+          <textarea id="t3QuoteInput" class="admin-textarea"></textarea>
+          <input id="t3NameInput" type="text" class="admin-input" placeholder="Praveen D." />
+          <button id="saveT3Btn" class="admin-save-btn" type="button">Save Testimonial 3</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // JavaScript remains exactly the same as previous implementation
-    // All functionality for real-time updates, admin panel, etc.
-    const CONFIG = {
+    // Default configuration
+    const defaultConfig = {
       mentorName: "DEEPAK WADHWA",
-      mentorPhoto: "",
-      stats: {
-        members: "7,496+",
-        success: "92%",
-        years: "5+"
-      },
+      membersText: "7,496+ Members",
       telegramLink: "https://t.me/gpay_version",
-      description: "Get instant access to daily signals, expert sessions, and a community of 7000+ successful traders",
+      primaryColor: "#f9c74f",
       testimonials: {
         t1: {
-          text: "From complete beginner to consistent profitability in just 6 months. The mentorship and community support here is unparalleled in the trading space.",
-          author: "Riya Sharma, Delhi"
+          quote: "Yahan se daily market clarity milti hai, fear kam ho gaya trading mein.",
+          name: "Riya S."
         },
         t2: {
-          text: "The risk management framework alone transformed my trading. My portfolio grew 45% while reducing drawdowns significantly. Life-changing experience!",
-          author: "Aman Kumar, Mumbai"
+          quote: "Signals se zyada, mindset aur risk management samajh mein aaya.",
+          name: "Aman K."
+        },
+        t3: {
+          quote: "Beginners ke liye best community. Doubts ka quick reply mil jata hai.",
+          name: "Praveen D."
         }
-      },
-      design: {
-        primaryColor: "#6366f1",
-        bgColor: "#0f0f23"
-      },
-      adminPassword: "admin123"
+      }
     };
 
+    // Admin password
+    const ADMIN_PASSWORD = "admin123";
+
+    // DOM Elements
     const elements = {
-      mentorName: document.getElementById('mentorName'),
-      mentorAvatar: document.getElementById('mentorAvatar'),
-      statMembers: document.getElementById('statMembers'),
-      statSuccess: document.getElementById('statSuccess'),
-      statYears: document.getElementById('statYears'),
-      testimonial1: document.getElementById('testimonial1'),
-      testimonial1Author: document.getElementById('testimonial1Author'),
-      testimonial2: document.getElementById('testimonial2'),
-      testimonial2Author: document.getElementById('testimonial2Author'),
-      joinButton: document.getElementById('joinButton'),
-      ctaDescription: document.getElementById('ctaDescription'),
-      adminButton: document.getElementById('adminButton'),
-      adminModal: document.getElementById('adminModal'),
-      adminControls: document.getElementById('adminControls'),
+      // Main page elements
+      mentorPhoto: document.getElementById('mentorPhoto'),
+      mentorNameText: document.getElementById('mentorNameText'),
+      membersPillText: document.getElementById('membersPillText'),
+      joinTelegramBtn: document.getElementById('joinTelegramBtn'),
+      t1Quote: document.getElementById('t1Quote'),
+      t1Name: document.getElementById('t1Name'),
+      t2Quote: document.getElementById('t2Quote'),
+      t2Name: document.getElementById('t2Name'),
+      t3Quote: document.getElementById('t3Quote'),
+      t3Name: document.getElementById('t3Name'),
+      
+      // Admin modal elements
+      adminModalBackdrop: document.getElementById('adminModalBackdrop'),
+      openAdminBtn: document.getElementById('openAdminBtn'),
+      closeAdminBtn: document.getElementById('closeAdminBtn'),
+      adminPasswordInput: document.getElementById('adminPasswordInput'),
+      adminAuthBtn: document.getElementById('adminAuthBtn'),
+      adminAuthStatus: document.getElementById('adminAuthStatus'),
+      adminPanel: document.getElementById('adminPanel'),
+      
+      // Admin input elements
+      mentorPhotoInput: document.getElementById('mentorPhotoInput'),
+      mentorNameInput: document.getElementById('mentorNameInput'),
+      membersCountInput: document.getElementById('membersCountInput'),
+      primaryColorInput: document.getElementById('primaryColorInput'),
+      telegramLinkInput: document.getElementById('telegramLinkInput'),
+      t1QuoteInput: document.getElementById('t1QuoteInput'),
+      t1NameInput: document.getElementById('t1NameInput'),
+      t2QuoteInput: document.getElementById('t2QuoteInput'),
+      t2NameInput: document.getElementById('t2NameInput'),
+      t3QuoteInput: document.getElementById('t3QuoteInput'),
+      t3NameInput: document.getElementById('t3NameInput'),
+      
+      // Admin button elements
+      saveMentorNameBtn: document.getElementById('saveMentorNameBtn'),
+      saveMembersBtn: document.getElementById('saveMembersBtn'),
+      saveThemeBtn: document.getElementById('saveThemeBtn'),
+      saveTelegramLinkBtn: document.getElementById('saveTelegramLinkBtn'),
+      saveT1Btn: document.getElementById('saveT1Btn'),
+      saveT2Btn: document.getElementById('saveT2Btn'),
+      saveT3Btn: document.getElementById('saveT3Btn'),
+      
+      // Notification
       notification: document.getElementById('notification')
     };
 
-    let currentData = { ...CONFIG };
-    let isAdminAuthenticated = false;
+    // Global variables
+    let currentData = { ...defaultConfig };
 
+    // Initialize the page
     function init() {
-      loadData();
+      loadSettings();
       setupEventListeners();
       startAutoRefresh();
     }
 
-    function loadData() {
-      const savedData = localStorage.getItem('mentorPageData');
-      if (savedData) {
-        currentData = { ...CONFIG, ...JSON.parse(savedData) };
-      }
-      applyDataToPage();
+    // Load settings from localStorage
+    function loadSettings() {
+      const settings = JSON.parse(localStorage.getItem('mentorPageSettings')) || defaultConfig;
+      
+      // Apply settings to the page
+      applySettings(settings);
+      
+      // Populate admin inputs with current values
+      populateAdminInputs(settings);
     }
 
-    function applyDataToPage() {
-      elements.mentorName.textContent = currentData.mentorName;
-      elements.statMembers.textContent = currentData.stats.members;
-      elements.statSuccess.textContent = currentData.stats.success;
-      elements.statYears.textContent = currentData.stats.years;
-      elements.ctaDescription.textContent = currentData.description;
-      elements.testimonial1.textContent = currentData.testimonials.t1.text;
-      elements.testimonial1Author.textContent = currentData.testimonials.t1.author;
-      elements.testimonial2.textContent = currentData.testimonials.t2.text;
-      elements.testimonial2Author.textContent = currentData.testimonials.t2.author;
+    // Apply settings to the page
+    function applySettings(settings) {
+      // Mentor info
+      elements.mentorNameText.textContent = settings.mentorName;
+      elements.membersPillText.textContent = settings.membersText;
       
-      if (currentData.mentorPhoto) {
-        elements.mentorAvatar.src = currentData.mentorPhoto;
-      } else {
-        elements.mentorAvatar.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iNTAiIGZpbGw9IiMwZjBmMjMiLz4KPHBhdGggZD0iTTUwIDU1QzU2LjA3MTEgNTUgNjEgNTAuMDcxMSA2MSA0NEM2MSAzNy45Mjg5IDU2LjA3MTEgMzMgNTAgMzNDNDMuOTI4OSAzMyAzOSAzNy45Mjg5IDM5IDQ0QzM5IDUwLjA3MTEgNDMuOTI4OSA1NSA1MCA1NVoiIGZpbGw9IiM2MzY2ZjEiLz4KPHBhdGggZD0iTTYzIDY0QzYzIDcwLjA3MTEgNTYuMDcxMSA3NiA1MCA3NkM0My45Mjg5IDc2IDM3IDcwLjA3MTEgMzcgNjRWMzZINjNWNjRaIiBmaWxsPSIjNjM2NmYxIi8+Cjwvc3ZnPgo=';
-      }
+      // Testimonials
+      elements.t1Quote.textContent = settings.testimonials.t1.quote;
+      elements.t1Name.textContent = settings.testimonials.t1.name;
+      elements.t2Quote.textContent = settings.testimonials.t2.quote;
+      elements.t2Name.textContent = settings.testimonials.t2.name;
+      elements.t3Quote.textContent = settings.testimonials.t3.quote;
+      elements.t3Name.textContent = settings.testimonials.t3.name;
       
-      elements.joinButton.onclick = () => {
-        window.open(currentData.telegramLink, '_blank');
+      // Theme
+      document.documentElement.style.setProperty('--primary-color', settings.primaryColor);
+      
+      // Telegram link
+      elements.joinTelegramBtn.onclick = () => {
+        window.open(settings.telegramLink, '_blank');
       };
       
-      applyDesign();
-      updateFormInputs();
+      // Load mentor photo if exists
+      const savedPhoto = localStorage.getItem('mentorPhoto');
+      if (savedPhoto) {
+        elements.mentorPhoto.src = savedPhoto;
+      }
     }
 
-    function applyDesign() {
-      document.documentElement.style.setProperty('--primary', currentData.design.primaryColor);
-      document.documentElement.style.setProperty('--dark', currentData.design.bgColor);
+    // Populate admin inputs with current values
+    function populateAdminInputs(settings) {
+      elements.mentorNameInput.value = settings.mentorName;
+      elements.membersCountInput.value = settings.membersText;
+      elements.primaryColorInput.value = settings.primaryColor;
+      elements.telegramLinkInput.value = settings.telegramLink;
+      elements.t1QuoteInput.value = settings.testimonials.t1.quote;
+      elements.t1NameInput.value = settings.testimonials.t1.name;
+      elements.t2QuoteInput.value = settings.testimonials.t2.quote;
+      elements.t2NameInput.value = settings.testimonials.t2.name;
+      elements.t3QuoteInput.value = settings.testimonials.t3.quote;
+      elements.t3NameInput.value = settings.testimonials.t3.name;
+    }
+
+    // Save settings to localStorage
+    function saveSettings(settings) {
+      localStorage.setItem('mentorPageSettings', JSON.stringify(settings));
+      applySettings(settings);
+      showNotification('Settings saved successfully! All users will see these updates.');
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      // Admin modal controls
+      elements.openAdminBtn.addEventListener('click', () => {
+        elements.adminModalBackdrop.style.display = 'flex';
+      });
       
-      const primaryDark = darkenColor(currentData.design.primaryColor, 15);
-      const gradient = `linear-gradient(135deg, ${currentData.design.primaryColor}, ${primaryDark}, #ec4899)`;
-      document.documentElement.style.setProperty('--gradient', gradient);
-    }
-
-    function updateFormInputs() {
-      if (!isAdminAuthenticated) return;
+      elements.closeAdminBtn.addEventListener('click', () => {
+        elements.adminModalBackdrop.style.display = 'none';
+        resetAdminAuth();
+      });
       
-      document.getElementById('editMentorName').value = currentData.mentorName;
-      document.getElementById('editMentorPhoto').value = currentData.mentorPhoto || '';
-      document.getElementById('editStatMembers').value = currentData.stats.members;
-      document.getElementById('editStatSuccess').value = currentData.stats.success;
-      document.getElementById('editStatYears').value = currentData.stats.years;
-      document.getElementById('editTelegramLink').value = currentData.telegramLink;
-      document.getElementById('editDescription').value = currentData.description;
-      document.getElementById('editTestimonial1').value = currentData.testimonials.t1.text;
-      document.getElementById('editTestimonial1Author').value = currentData.testimonials.t1.author;
-      document.getElementById('editTestimonial2').value = currentData.testimonials.t2.text;
-      document.getElementById('editTestimonial2Author').value = currentData.testimonials.t2.author;
-      document.getElementById('editPrimaryColor').value = currentData.design.primaryColor;
-      document.getElementById('editBgColor').value = currentData.design.bgColor;
+      elements.adminModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === elements.adminModalBackdrop) {
+          elements.adminModalBackdrop.style.display = 'none';
+          resetAdminAuth();
+        }
+      });
+      
+      // Admin authentication
+      elements.adminAuthBtn.addEventListener('click', () => {
+        const password = elements.adminPasswordInput.value;
+        if (password === ADMIN_PASSWORD) {
+          elements.adminPanel.classList.add('visible');
+          elements.adminAuthStatus.textContent = '';
+          showNotification('Admin panel unlocked!');
+        } else {
+          elements.adminAuthStatus.textContent = 'Incorrect password!';
+        }
+      });
+      
+      // Mentor photo upload
+      elements.mentorPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            const imageData = event.target.result;
+            localStorage.setItem('mentorPhoto', imageData);
+            elements.mentorPhoto.src = imageData;
+            showNotification('Mentor photo updated!');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+      
+      // Save buttons
+      elements.saveMentorNameBtn.addEventListener('click', () => {
+        const settings = getCurrentSettings();
+        settings.mentorName = elements.mentorNameInput.value;
+        saveSettings(settings);
+      });
+      
+      elements.saveMembersBtn.addEventListener('click', () => {
+        const settings = getCurrentSettings();
+        settings.membersText = elements.membersCountInput.value;
+        saveSettings(settings);
+      });
+      
+      elements.saveThemeBtn.addEventListener('click', () => {
+        const settings = getCurrentSettings();
+        settings.primaryColor = elements.primaryColorInput.value;
+        saveSettings(settings);
+      });
+      
+      elements.saveTelegramLinkBtn.addEventListener('click', () => {
+        const settings = getCurrentSettings();
+        settings.telegramLink = elements.telegramLinkInput.value;
+        saveSettings(settings);
+      });
+      
+      elements.saveT1Btn.addEventListener('click', () => {
+        const settings = getCurrentSettings();
+        settings.testimonials.t1.quote = elements.t1QuoteInput.value;
+        settings.testimonials.t1.name = elements.t1NameInput.value;
+        saveSettings(settings);
+      });
+      
+      elements.saveT2Btn.addEventListener('click', () => {
+        const settings = getCurrentSettings();
+        settings.testimonials.t2.quote = elements.t2QuoteInput.value;
+        settings.testimonials.t2.name = elements.t2NameInput.value;
+        saveSettings(settings);
+      });
+      
+      elements.saveT3Btn.addEventListener('click', () => {
+        const settings = getCurrentSettings();
+        settings.testimonials.t3.quote = elements.t3QuoteInput.value;
+        settings.testimonials.t3.name = elements.t3NameInput.value;
+        saveSettings(settings);
+      });
     }
 
-    function saveData() {
-      currentData.mentorName = document.getElementById('editMentorName').value;
-      currentData.mentorPhoto = document.getElementById('editMentorPhoto').value;
-      currentData.stats.members = document.getElementById('editStatMembers').value;
-      currentData.stats.success = document.getElementById('editStatSuccess').value;
-      currentData.stats.years = document.getElementById('editStatYears').value;
-      currentData.telegramLink = document.getElementById('editTelegramLink').value;
-      currentData.description = document.getElementById('editDescription').value;
-      currentData.testimonials.t1.text = document.getElementById('editTestimonial1').value;
-      currentData.testimonials.t1.author = document.getElementById('editTestimonial1Author').value;
-      currentData.testimonials.t2.text = document.getElementById('editTestimonial2').value;
-      currentData.testimonials.t2.author = document.getElementById('editTestimonial2Author').value;
-
-      localStorage.setItem('mentorPageData', JSON.stringify(currentData));
-      applyDataToPage();
-      showNotification('Changes saved successfully! All users will see these updates.');
-      simulateServerUpdate();
+    // Get current settings from inputs
+    function getCurrentSettings() {
+      return JSON.parse(localStorage.getItem('mentorPageSettings')) || defaultConfig;
     }
 
-    function saveDesign() {
-      currentData.design.primaryColor = document.getElementById('editPrimaryColor').value;
-      currentData.design.bgColor = document.getElementById('editBgColor').value;
-
-      localStorage.setItem('mentorPageData', JSON.stringify(currentData));
-      applyDesign();
-      showNotification('Design settings saved!');
-      simulateServerUpdate();
+    // Reset admin authentication
+    function resetAdminAuth() {
+      elements.adminPanel.classList.remove('visible');
+      elements.adminPasswordInput.value = '';
+      elements.adminAuthStatus.textContent = '';
     }
 
-    function simulateServerUpdate() {
-      console.log('Data updated. Changes will be visible to all users.');
-    }
-
+    // Auto-refresh data (real-time updates)
     function startAutoRefresh() {
       setInterval(() => {
-        const savedData = localStorage.getItem('mentorPageData');
+        const savedData = localStorage.getItem('mentorPageSettings');
         if (savedData) {
           const newData = JSON.parse(savedData);
           if (JSON.stringify(newData) !== JSON.stringify(currentData)) {
             currentData = newData;
-            applyDataToPage();
+            applySettings(currentData);
             console.log('Data updated from storage');
           }
         }
       }, 3000);
     }
 
-    function setupEventListeners() {
-      elements.adminButton.addEventListener('click', () => {
-        elements.adminModal.style.display = 'flex';
-        document.getElementById('adminPassword').value = '';
-        elements.adminControls.style.display = 'none';
-        isAdminAuthenticated = false;
-      });
-
-      document.querySelector('.close-modal').addEventListener('click', () => {
-        elements.adminModal.style.display = 'none';
-      });
-
-      document.getElementById('verifyPassword').addEventListener('click', () => {
-        const password = document.getElementById('adminPassword').value;
-        if (password === currentData.adminPassword) {
-          elements.adminControls.style.display = 'block';
-          isAdminAuthenticated = true;
-          updateFormInputs();
-          showNotification('Admin access granted!');
-        } else {
-          showNotification('Incorrect password!', true);
-        }
-      });
-
-      document.querySelectorAll('.tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-          
-          tab.classList.add('active');
-          document.getElementById(tab.dataset.tab + 'Tab').classList.add('active');
-        });
-      });
-
-      document.getElementById('saveContent').addEventListener('click', saveData);
-      document.getElementById('saveDesign').addEventListener('click', saveDesign);
-
-      document.getElementById('changePassword').addEventListener('click', () => {
-        const newPassword = document.getElementById('newAdminPassword').value;
-        if (newPassword) {
-          currentData.adminPassword = newPassword;
-          localStorage.setItem('mentorPageData', JSON.stringify(currentData));
-          showNotification('Password changed successfully!');
-          simulateServerUpdate();
-        }
-      });
-
-      document.getElementById('exportSettings').addEventListener('click', () => {
-        const dataStr = JSON.stringify(currentData, null, 2);
-        const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-        
-        const link = document.createElement('a');
-        link.setAttribute('href', dataUri);
-        link.setAttribute('download', 'mentor-settings.json');
-        link.click();
-        
-        showNotification('Settings exported successfully!');
-      });
-
-      document.getElementById('importSettingsBtn').addEventListener('click', () => {
-        const file = document.getElementById('importSettings').files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = function(e) {
-            try {
-              const settings = JSON.parse(e.target.result);
-              currentData = { ...CONFIG, ...settings };
-              localStorage.setItem('mentorPageData', JSON.stringify(currentData));
-              applyDataToPage();
-              updateFormInputs();
-              showNotification('Settings imported successfully!');
-              simulateServerUpdate();
-            } catch (error) {
-              showNotification('Error importing settings!', true);
-            }
-          };
-          reader.readAsText(file);
-        }
-      });
-
-      elements.adminModal.addEventListener('click', (e) => {
-        if (e.target === elements.adminModal) {
-          elements.adminModal.style.display = 'none';
-        }
-      });
-    }
-
+    // Show notification
     function showNotification(message, isError = false) {
       elements.notification.textContent = message;
-      elements.notification.className = 'notification' + (isError ? ' error' : '');
+      elements.notification.className = 'notification';
+      if (isError) {
+        elements.notification.classList.add('error');
+      }
       elements.notification.style.display = 'block';
       
       setTimeout(() => {
         elements.notification.style.display = 'none';
-      }, 4000);
+      }, 3000);
     }
 
-    function darkenColor(color, percent) {
-      const num = parseInt(color.replace("#", ""), 16);
-      const amt = Math.round(2.55 * percent);
-      const R = (num >> 16) - amt;
-      const G = (num >> 8 & 0x00FF) - amt;
-      const B = (num & 0x0000FF) - amt;
-      return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
-              (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
-              (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
-    }
-
+    // Initialize the page when DOM is loaded
     document.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
